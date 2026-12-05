@@ -19,8 +19,8 @@ jobs:
         with:
           github_user_name: alviya-fatima
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#39FF14
+            dist/github-snake.svg?color_snake=%23000000&color_dots=%23f4f4f5,%23d4d4d8,%23a1a1aa,%2352525b,%2318181b
+            dist/github-snake-dark.svg?color_snake=%23ffffff&color_dots=%23111111,%2327272a,%2352525b,%23a1a1aa,%23ffffff
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

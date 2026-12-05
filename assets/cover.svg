@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-label="Alviya Fatima — monochrome portfolio banner">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="34%" r="66%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0B0C"/>
+      <stop offset="0.55" stop-color="#050505"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.52" stop-color="#D4D4D8"/>
+      <stop offset="0.53" stop-color="#8E8E93"/>
+      <stop offset="1" stop-color="#E8E8EA"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="330" y1="212" x2="670" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gleamGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 H 0 V 50" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
+    </pattern>
+    <pattern id="fine" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 H 0 V 10" fill="none" stroke="#FFFFFF" stroke-opacity="0.012"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect width="1000" height="320" rx="18"/>
+    </clipPath>
+    <clipPath id="nameClip">
+      <text x="500" y="184" text-anchor="middle" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="74" font-weight="200" letter-spacing="14">ALVIYA FATIMA</text>
+    </clipPath>
+    <style>
+      .sans { font-family: "Helvetica Neue", "Segoe UI Light", "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; }
+      .serif { font-family: Didot, "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif; }
+      .gleam { animation: gleam 8s ease-in-out infinite; }
+      .pulse { animation: pulse 3.5s ease-in-out infinite; }
+      @keyframes gleam {
+        0% { transform: translateX(-280px); }
+        38% { transform: translateX(1280px); }
+        100% { transform: translateX(1280px); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gleam, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="320" fill="url(#bg)"/>
+    <rect width="1000" height="320" fill="url(#fine)"/>
+    <rect width="1000" height="320" fill="url(#grid)"/>
+    <rect width="1000" height="320" fill="url(#halo)"/>
+
+    <!-- monogram watermark -->
+    <text x="500" y="266" text-anchor="middle" class="serif" font-size="250" font-style="italic" fill="#FFFFFF" fill-opacity="0.032">AF</text>
+
+    <!-- orbital hairlines -->
+    <ellipse cx="500" cy="158" rx="430" ry="118" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
+    <ellipse cx="500" cy="158" rx="330" ry="90" fill="none" stroke="#FFFFFF" stroke-opacity="0.025" stroke-dasharray="1 7"/>
+  </g>
+
+  <!-- frame -->
+  <rect x="0.75" y="0.75" width="998.5" height="318.5" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <rect x="12" y="12" width="976" height="296" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.05"/>
+
+  <!-- corner ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.3">
+    <path d="M 28 36 V 28 H 36" fill="none"/>
+    <path d="M 964 28 H 972 V 36" fill="none"/>
+    <path d="M 28 284 V 292 H 36" fill="none"/>
+    <path d="M 964 292 H 972 V 284" fill="none"/>
+  </g>
+
+  <!-- masthead -->
+  <text x="46" y="41" class="mono" font-size="10" letter-spacing="4" fill="#8A8A8E">DIGITAL ATELIER</text>
+  <text x="954" y="41" text-anchor="end" class="mono" font-size="10" letter-spacing="4" fill="#8A8A8E">PORTFOLIO / 2026</text>
+  <line x1="46" y1="57" x2="954" y2="57" stroke="#FFFFFF" stroke-opacity="0.09"/>
+
+  <!-- centre composition -->
+  <text x="500" y="105" text-anchor="middle" class="mono" font-size="11" letter-spacing="7" fill="#A1A1AA">STUDENT DEVELOPER</text>
+
+  <text x="500" y="184" text-anchor="middle" class="sans" font-size="74" font-weight="200" letter-spacing="14" fill="url(#silver)">ALVIYA FATIMA</text>
+  <g clip-path="url(#nameClip)">
+    <rect class="gleam" x="0" y="100" width="150" height="120" fill="url(#gleamGrad)" opacity="0.5"/>
+  </g>
+
+  <line x1="330" y1="212" x2="470" y2="212" stroke="url(#rule)"/>
+  <rect x="493.5" y="205.5" width="13" height="13" transform="rotate(45 500 212)" fill="none" stroke="#FFFFFF" stroke-opacity="0.55"/>
+  <line x1="530" y1="212" x2="670" y2="212" stroke="url(#rule)"/>
+
+  <text x="500" y="247" text-anchor="middle" class="mono" font-size="11" letter-spacing="5" fill="#D4D4D8">AI <tspan fill="#71717A">/</tspan> WEB <tspan fill="#71717A">/</tspan> GAMES</text>
+
+  <!-- footer metadata -->
+  <line x1="46" y1="277" x2="954" y2="277" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle class="pulse" cx="52" cy="299" r="3" fill="#FFFFFF"/>
+  <text x="66" y="303" class="mono" font-size="9" letter-spacing="2.5" fill="#8A8A8E">OPEN TO COLLABORATION</text>
+  <text x="500" y="303" text-anchor="middle" class="mono" font-size="9" letter-spacing="2.5" fill="#5C5C60">DSA / TYPESCRIPT / GODOT 4</text>
+  <text x="954" y="303" text-anchor="end" class="mono" font-size="9" letter-spacing="2.5" fill="#5C5C60">NO. 001 — MONOCHROME</text>
+</svg>
