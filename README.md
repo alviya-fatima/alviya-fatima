@@ -48,22 +48,9 @@ An AI-assisted infinite canvas for notes, ideas, and collaboration.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=alviya-fatima&show_icons=true&include_all_commits=true&rank_icon=github&theme=dark&bg_color=000000&border_color=27272A&title_color=FFFFFF&text_color=A1A1AA&icon_color=FFFFFF" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=alviya-fatima&show_icons=true&include_all_commits=true&rank_icon=github&theme=default&bg_color=FFFFFF&border_color=E4E4E7&title_color=000000&text_color=52525B&icon_color=000000" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api?username=alviya-fatima&show_icons=true&include_all_commits=true&rank_icon=github&theme=default&bg_color=FFFFFF&border_color=E4E4E7&title_color=000000&text_color=52525B&icon_color=000000" alt="GitHub statistics" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=alviya-fatima&layout=compact&langs_count=8&theme=dark&bg_color=000000&border_color=27272A&title_color=FFFFFF&text_color=A1A1AA" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=alviya-fatima&layout=compact&langs_count=8&theme=default&bg_color=FFFFFF&border_color=E4E4E7&title_color=000000&text_color=52525B" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alviya-fatima&layout=compact&langs_count=8&theme=default&bg_color=FFFFFF&border_color=E4E4E7&title_color=000000&text_color=52525B" alt="Top languages" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=alviya-fatima&hide_border=false&border=27272A&background=000000&stroke=27272A&ring=FFFFFF&fire=A1A1AA&currStreakLabel=A1A1AA&sideLabels=A1A1AA&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=71717A" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=alviya-fatima&hide_border=false&border=E4E4E7&background=FFFFFF&stroke=E4E4E7&ring=000000&fire=52525B&currStreakLabel=52525B&sideLabels=52525B&currStreakNum=000000&sideNums=000000&dates=A1A1AA" />
-    <img width="68%" src="https://streak-stats.demolab.com?user=alviya-fatima&hide_border=false&border=E4E4E7&background=FFFFFF&stroke=E4E4E7&ring=000000&fire=52525B&currStreakLabel=52525B&sideLabels=52525B&currStreakNum=000000&sideNums=000000&dates=A1A1AA" alt="Contribution streak" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg" />
+    <img src="assets/metrics-light.svg" alt="GitHub activity metrics" width="100%" />
   </picture>
 </p>
 
