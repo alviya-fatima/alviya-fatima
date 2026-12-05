@@ -25,8 +25,8 @@
 
     <g clip-path="url(#rail)">
       <g class="track">
-        <text x="0" y="23" class="mono ink" font-size="8.6" letter-spacing="2.4" opacity="0.8" textLength="990" lengthAdjust="spacing">OPEN TO COLLABORATION &#160;&#160;&#9671;&#160;&#160; AI &#183; WEB &#183; GAMES &#160;&#160;&#9671;&#160;&#160; CTF &amp; AUDIO FORENSICS &#160;&#160;&#9671;&#160;&#160; BUILDING IN PUBLIC &#160;&#160;&#9671;&#160;&#160; GITHUB DEVELOPER PROGRAM &#160;&#160;&#9671;&#160;&#160; QUIET SYSTEMS, DELIBERATE CRAFT &#160;&#160;&#9671;&#160;&#160;</text>
-        <text x="1000" y="23" class="mono ink" font-size="8.6" letter-spacing="2.4" opacity="0.8" textLength="990" lengthAdjust="spacing">OPEN TO COLLABORATION &#160;&#160;&#9671;&#160;&#160; AI &#183; WEB &#183; GAMES &#160;&#160;&#9671;&#160;&#160; CTF &amp; AUDIO FORENSICS &#160;&#160;&#9671;&#160;&#160; BUILDING IN PUBLIC &#160;&#160;&#9671;&#160;&#160; GITHUB DEVELOPER PROGRAM &#160;&#160;&#9671;&#160;&#160; QUIET SYSTEMS, DELIBERATE CRAFT &#160;&#160;&#9671;&#160;&#160;</text>
+        <text x="0" y="23" class="mono ink" font-size="8.6" letter-spacing="2.4" opacity="0.8" textLength="990" lengthAdjust="spacing">OPEN TO COLLABORATION &#160;&#160;&#9671;&#160;&#160; C &#183; C++ &#183; GO &#183; JAVA &#160;&#160;&#9671;&#160;&#160; PYTHON &#183; BASH &#160;&#160;&#9671;&#160;&#160; TYPESCRIPT &#183; JAVASCRIPT &#160;&#160;&#9671;&#160;&#160; GODOT 4 &#183; GDSCRIPT &#160;&#160;&#9671;&#160;&#160; CTF &#183; AUDIO FORENSICS &#160;&#160;&#9671;&#160;&#160; GITHUB DEVELOPER PROGRAM &#160;&#160;&#9671;&#160;&#160;</text>
+        <text x="1000" y="23" class="mono ink" font-size="8.6" letter-spacing="2.4" opacity="0.8" textLength="990" lengthAdjust="spacing">OPEN TO COLLABORATION &#160;&#160;&#9671;&#160;&#160; C &#183; C++ &#183; GO &#183; JAVA &#160;&#160;&#9671;&#160;&#160; PYTHON &#183; BASH &#160;&#160;&#9671;&#160;&#160; TYPESCRIPT &#183; JAVASCRIPT &#160;&#160;&#9671;&#160;&#160; GODOT 4 &#183; GDSCRIPT &#160;&#160;&#9671;&#160;&#160; CTF &#183; AUDIO FORENSICS &#160;&#160;&#9671;&#160;&#160; GITHUB DEVELOPER PROGRAM &#160;&#160;&#9671;&#160;&#160;</text>
       </g>
     </g>
 

@@ -17,9 +17,7 @@
   <img src="assets/section-01.svg" alt="01 — Identity" width="100%" />
 </p>
 
-Student developer comfortable from **C and C++ up to Go, Java, Python, and Bash** — building AI tools, web apps, Godot games, and CTF utilities. I care about restraint: interfaces that stay quiet until they matter, systems that hold up after the demo, and details nobody has to notice to feel. Currently deepening DSA in C++ while shipping in TypeScript and Godot 4.
-
-> *Quiet systems. Deliberate craft.*
+Student developer working across **AI, web, games, and security**. I build in C, C++, Go, Java, Python, Bash, TypeScript, and GDScript — from CTF tooling and audio forensics to Godot games and AI products. Currently deepening DSA in C++ while shipping in TypeScript and Godot 4.
 
 <details>
 <summary><code>$&nbsp;open&nbsp;identity.txt</code></summary>
@@ -50,18 +48,12 @@ STATUS     online
 <br />
 
 ```markdown
-01. Restraint is a feature. Remove until it breaks, then add one thing back.
-02. Ship the quiet version first. Polish is a sequence, not a layer.
-03. Details are the design. The cursor should blink at the right tempo.
+01. Read the error. Then read it again before changing anything.
+02. Prefer boring, measurable systems over clever ones.
+03. Ship a small, working diff every day.
 ```
 
 </details>
-
-<br />
-
-<p align="center">
-  <img src="assets/boot.svg" alt="Boot sequence terminal log" width="100%" />
-</p>
 
 <br />
 
