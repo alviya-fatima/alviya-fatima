@@ -130,14 +130,6 @@ drwxr-xr-x  security     CTF · steganography · audio forensics
   <sub><code>AUTO-SYNCED DAILY &#183; 02:30 UTC &#183; GITHUB ACTIONS</code></sub>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alviya-fatima/alviya-fatima/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alviya-fatima/alviya-fatima/output/github-snake.svg" />
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/alviya-fatima/alviya-fatima/output/github-snake.svg" width="100%" />
-  </picture>
-</p>
-
 <br />
 
 <a name="uplink"></a>

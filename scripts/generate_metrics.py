@@ -30,7 +30,6 @@ query($login: String!) {
 }
 """
 
-SANS = "'Helvetica Neue','Segoe UI Light','Segoe UI',Arial,sans-serif"
 MONO = "'JetBrains Mono','SF Mono','Cascadia Code',Consolas,monospace"
 
 DARK = {
@@ -38,10 +37,8 @@ DARK = {
     "halo": "#FFFFFF", "halo_op": "0.07",
     "grid_op": "0.025",
     "stroke": "#FFFFFF", "border_op": "0.16",
-    "primary": "#FFFFFF", "label": "#8A8A8E", "sub": "#52525B", "muted": "#5C5C60",
+    "primary": "#FFFFFF", "label": "#A0A0A6", "sub": "#6B6B73", "muted": "#6B6B73",
     "rule_op": "0.08", "sep_op": "0.07",
-    "spark_line": "#FFFFFF", "spark_line_op": "0.20",
-    "spark_fill": "#FFFFFF", "spark_fill_op": "0.035",
 }
 
 LIGHT = {
@@ -49,10 +46,8 @@ LIGHT = {
     "halo": "#000000", "halo_op": "0.025",
     "grid_op": "0.015",
     "stroke": "#000000", "border_op": "0.16",
-    "primary": "#0A0A0A", "label": "#71717A", "sub": "#A1A1AA", "muted": "#A1A1AA",
+    "primary": "#0A0A0A", "label": "#52525B", "sub": "#71717A", "muted": "#71717A",
     "rule_op": "0.08", "sep_op": "0.08",
-    "spark_line": "#000000", "spark_line_op": "0.20",
-    "spark_fill": "#000000", "spark_fill_op": "0.03",
 }
 
 
@@ -78,7 +73,6 @@ def compute(user):
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     calendar = user["contributionsCollection"]["contributionCalendar"]
     weeks = calendar["weeks"]
-    weekly = [sum(d["contributionCount"] for d in week["contributionDays"]) for week in weeks]
     days = [
         (d["date"], d["contributionCount"])
         for week in weeks
@@ -118,108 +112,161 @@ def compute(user):
         "stars": stars,
         "followers": user["followers"]["totalCount"],
         "top_languages": top_languages,
-        "weekly": weekly,
+        "daily": days,
+        "active_days": sum(1 for _, count in days if count > 0),
+        "busiest_day": max((count for _, count in days), default=0),
         "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y").upper(),
     }
 
 
-def sparkline(weekly, palette):
-    x0, x1, baseline, top = 40, 960, 158, 74
-    n = len(weekly)
-    if n < 2:
-        weekly = weekly * 2
-        n = 2
-    peak = max(weekly) or 1
-    points = []
-    for index, value in enumerate(weekly):
-        x = x0 + (x1 - x0) * index / (n - 1)
-        y = baseline - (baseline - top) * value / peak
-        points.append((x, y))
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    area = f"M {x0} {baseline} " + " ".join(f"L {x:.1f} {y:.1f}" for x, y in points)
-    area += f" L {x1} {baseline} Z"
-    last_x, last_y = points[-1]
-    return (
-        f'<path d="{area}" fill="{palette["spark_fill"]}" fill-opacity="{palette["spark_fill_op"]}"/>'
-        f'<polyline points="{line}" fill="none" stroke="{palette["spark_line"]}" '
-        f'stroke-opacity="{palette["spark_line_op"]}" stroke-width="1.2" '
-        f'stroke-linejoin="round" stroke-linecap="round"/>'
-        f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="2" fill="{palette["spark_line"]}" fill-opacity="0.85"/>'
-    )
-
-
 def value_size(value):
     if len(value) <= 4:
-        return 42
+        return 40
     if len(value) == 5:
-        return 36
-    return 30
+        return 34
+    return 28
+
+
+def heatmap(days, palette):
+    x0, y0, step, cell = 30, 212, 14, 11
+    levels = (0.06, 0.22, 0.42, 0.68, 1.0)
+
+    if not days:
+        return ""
+
+    parsed = [(datetime.date.fromisoformat(date), count) for date, count in days]
+    pad = (parsed[0][0].weekday() + 1) % 7
+    columns = [[] for _ in range(pad)]
+    for date, count in parsed:
+        if len(columns) == 0 or len(columns[-1]) == 7:
+            columns.append([])
+        columns[-1].append((date, count))
+    while columns and len(columns[-1]) < 7:
+        columns[-1].append(None)
+
+    parts = []
+    for column_index, column in enumerate(columns):
+        for row_index, entry in enumerate(column):
+            if entry is None:
+                continue
+            count = entry[1]
+            if count == 0:
+                level = 0
+            elif count <= 1:
+                level = 1
+            elif count <= 3:
+                level = 2
+            elif count <= 6:
+                level = 3
+            else:
+                level = 4
+            x = x0 + column_index * step
+            y = y0 + row_index * step
+            parts.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1.5" '
+                f'fill="{palette["primary"]}" fill-opacity="{levels[level]}"/>'
+            )
+    return "".join(parts)
 
 
 def card(palette, data):
+    width, height = 1000, 380
     columns = [
-        ("01 / CONTRIBUTIONS", f"{data['contributions']:,}", "PAST 12 MONTHS"),
-        ("02 / CURRENT STREAK", f"{data['current_streak']:,}", "DAYS"),
-        ("03 / REPOSITORIES", f"{data['repositories']:,}", "PUBLIC"),
-        ("04 / STARS RECEIVED", f"{data['stars']:,}", "ON PROJECTS"),
-        ("05 / FOLLOWERS", f"{data['followers']:,}", "PROFILE"),
+        ("[01] CONTRIBUTIONS", f"{data['contributions']:,}", "PAST 12 MONTHS"),
+        ("[02] CURRENT STREAK", f"{data['current_streak']:,}", "DAYS"),
+        ("[03] REPOSITORIES", f"{data['repositories']:,}", "PUBLIC"),
+        ("[04] STARS RECEIVED", f"{data['stars']:,}", "ON PROJECTS"),
+        ("[05] FOLLOWERS", f"{data['followers']:,}", "PROFILE"),
     ]
     centers = [132, 316, 500, 684, 868]
     separators = [224, 408, 592, 776]
     languages = " / ".join(data["top_languages"]) if data["top_languages"] else "—"
-    clip_path = "M 14 0 H 986 L 1000 14 V 196 L 986 210 H 14 L 0 196 V 14 Z"
-    border_path = "M 14 0.75 H 986 L 999.25 14 V 196 L 986 209.25 H 14 L 0.75 196 V 14 Z"
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" role="img" aria-label="GitHub activity metrics for Alviya Fatima">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="GitHub activity metrics for Alviya Fatima">',
         "<defs>",
+        "<style>",
+        f'.mono {{ font-family: {MONO}; }}',
+        ".sweep { animation: sweep 16s linear infinite; }",
+        "@keyframes sweep { from { transform: translateX(-240px); } to { transform: translateX(1240px); } }",
+        "@media (prefers-reduced-motion: reduce) { .sweep { animation: none; opacity: 0; } }",
+        "</style>",
         f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{palette["bg1"]}"/><stop offset="1" stop-color="{palette["bg2"]}"/></linearGradient>',
         f'<radialGradient id="halo" cx="50%" cy="12%" r="80%"><stop offset="0" stop-color="{palette["halo"]}" stop-opacity="{palette["halo_op"]}"/><stop offset="1" stop-color="{palette["halo"]}" stop-opacity="0"/></radialGradient>',
-        f'<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 H 0 V 50" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["grid_op"]}"/></pattern>',
-        f'<clipPath id="frame"><path d="{clip_path}"/></clipPath>',
+        f'<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 H 0 V 40" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["grid_op"]}"/></pattern>',
+        f'<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><line x1="0" y1="1" x2="4" y2="1" stroke="{palette["stroke"]}" stroke-opacity="0.04" stroke-width="1"/></pattern>',
+        f'<linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{palette["stroke"]}" stop-opacity="0"/><stop offset="0.5" stop-color="{palette["stroke"]}" stop-opacity="0.05"/><stop offset="1" stop-color="{palette["stroke"]}" stop-opacity="0"/></linearGradient>',
+        f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="6"/></clipPath>',
         "</defs>",
         '<g clip-path="url(#frame)">',
-        '<rect width="1000" height="210" fill="url(#bg)"/>',
-        '<rect width="1000" height="210" fill="url(#grid)"/>',
-        '<rect width="1000" height="210" fill="url(#halo)"/>',
-        sparkline(data["weekly"], palette),
+        '<rect width="1000" height="380" fill="url(#bg)"/>',
+        '<rect width="1000" height="380" fill="url(#grid)"/>',
+        '<rect width="1000" height="380" fill="url(#halo)"/>',
+        '<rect x="-240" y="30" width="240" height="350" fill="url(#sweepGrad)" class="sweep"/>',
+        f'<rect width="1000" height="30" fill="{palette["bg2"]}"/>',
+        f'<line x1="0" y1="30" x2="1000" y2="30" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+        f'<g fill="none" stroke="{palette["stroke"]}" stroke-opacity="0.35">',
+        '<circle cx="18" cy="15" r="2.8"/><circle cx="29" cy="15" r="2.8"/>',
         "</g>",
-        f'<path d="{border_path}" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
-        f'<g fill="none" stroke="{palette["stroke"]}" stroke-opacity="0.3">',
-        '<path d="M 24 38 V 24 H 38"/>',
-        '<path d="M 962 24 H 976 V 38"/>',
-        '<path d="M 24 172 V 186 H 38"/>',
-        '<path d="M 962 186 H 976 V 172"/>',
-        "</g>",
-        f'<text x="44" y="38" font-family="{MONO}" font-size="9" letter-spacing="3" fill="{palette["label"]}">TELEMETRY / ACTIVITY</text>',
-        f'<text x="956" y="38" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["muted"]}">AUTO-SYNC // {data["updated"]}</text>',
-        f'<line x1="40" y1="54" x2="960" y2="54" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+        f'<circle cx="40" cy="15" r="2.8" fill="{palette["stroke"]}" fill-opacity="0.75"/>',
+        f'<text x="500" y="19" text-anchor="middle" font-family="{MONO}" font-size="8" letter-spacing="1.6" fill="{palette["label"]}">alviya@obsidian: ~/telemetry.log &#8212; tail -f</text>',
+        f'<text x="978" y="19" text-anchor="end" font-family="{MONO}" font-size="7" letter-spacing="1.8" fill="{palette["muted"]}">AUTO-SYNC // {data["updated"]}</text>',
+        f'<text x="22" y="56" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./metrics --window 12mo</text>',
+        f'<text x="978" y="56" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">[ ok ] live</text>',
+        f'<circle cx="900" cy="53" r="2.4" fill="{palette["primary"]}"/>',
+        f'<line x1="20" y1="68" x2="980" y2="68" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
     ]
 
     for x in separators:
         parts.append(
-            f'<line x1="{x}" y1="68" x2="{x}" y2="158" stroke="{palette["stroke"]}" stroke-opacity="{palette["sep_op"]}"/>'
+            f'<line x1="{x}" y1="82" x2="{x}" y2="166" stroke="{palette["stroke"]}" stroke-opacity="{palette["sep_op"]}"/>'
         )
         parts.append(
-            f'<line x1="{x - 3}" y1="64" x2="{x + 3}" y2="64" stroke="{palette["stroke"]}" stroke-opacity="0.2"/>'
+            f'<line x1="{x - 3}" y1="78" x2="{x + 3}" y2="78" stroke="{palette["stroke"]}" stroke-opacity="0.2"/>'
         )
 
     for center, (label, value, sub) in zip(centers, columns):
         parts.append(
-            f'<text x="{center}" y="84" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["label"]}">{label}</text>'
+            f'<text x="{center}" y="94" text-anchor="middle" font-family="{MONO}" font-size="8" letter-spacing="1.6" fill="{palette["label"]}">{escape(label)}</text>'
         )
         parts.append(
-            f'<text x="{center}" y="132" text-anchor="middle" font-family="{SANS}" font-size="{value_size(value)}" font-weight="200" fill="{palette["primary"]}">{value}</text>'
+            f'<text x="{center}" y="140" text-anchor="middle" font-family="{MONO}" font-size="{value_size(value)}" letter-spacing="1" fill="{palette["primary"]}">{value}</text>'
         )
         parts.append(
-            f'<text x="{center}" y="152" text-anchor="middle" font-family="{MONO}" font-size="8" letter-spacing="1.5" fill="{palette["sub"]}">{sub}</text>'
+            f'<text x="{center}" y="160" text-anchor="middle" font-family="{MONO}" font-size="7.5" letter-spacing="1.4" fill="{palette["sub"]}">// {sub}</text>'
         )
 
     parts.extend(
         [
-            f'<line x1="40" y1="172" x2="960" y2="172" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
-            f'<text x="44" y="193" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">TOP LANGUAGES — {escape(languages.upper())}</text>',
-            f'<text x="956" y="193" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">LONGEST STREAK — {data["longest_streak"]} DAYS</text>',
+            f'<line x1="20" y1="176" x2="980" y2="176" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+            f'<text x="22" y="198" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./contributions --heatmap</text>',
+            f'<text x="978" y="198" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">{len(data["daily"])} DAYS</text>',
+            heatmap(data["daily"], palette),
+            f'<text x="800" y="232" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">ACTIVE DAYS</text>',
+            f'<text x="974" y="232" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["active_days"]}</text>',
+            f'<text x="800" y="260" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">BUSIEST DAY</text>',
+            f'<text x="974" y="260" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["busiest_day"]}</text>',
+            f'<text x="800" y="288" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">TOTAL</text>',
+            f'<text x="974" y="288" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["contributions"]:,}</text>',
+        ]
+    )
+
+    legend_opacities = (0.06, 0.22, 0.42, 0.68, 1.0)
+    parts.append(f'<text x="30" y="330" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">LESS</text>')
+    for index, opacity in enumerate(legend_opacities):
+        parts.append(
+            f'<rect x="{64 + index * 16}" y="321" width="10" height="10" rx="1.5" fill="{palette["primary"]}" fill-opacity="{opacity}"/>'
+        )
+    parts.append(f'<text x="{64 + len(legend_opacities) * 16 + 6}" y="330" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">MORE</text>')
+
+    parts.extend(
+        [
+            f'<line x1="20" y1="344" x2="980" y2="344" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+            f'<text x="22" y="364" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># top languages &#8212; {escape(languages.upper())}</text>',
+            f'<text x="978" y="364" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># longest streak &#8212; {data["longest_streak"]} days</text>',
+            '<rect width="1000" height="380" fill="url(#scan)"/>',
+            "</g>",
+            f'<rect x="0.5" y="0.5" width="999" height="379" rx="6" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
             "</svg>",
         ]
     )
