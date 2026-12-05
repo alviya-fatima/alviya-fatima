@@ -188,8 +188,8 @@
 
           <text x="648" y="184" class="ink" opacity="0.55">$ cat profile.conf</text>
           <text x="648" y="204" class="ink type" style="animation-delay: .9s">name   alviya fatima</text>
-          <text x="648" y="220" class="muted type" style="animation-delay: 1.2s">focus  ai / web / games</text>
-          <text x="648" y="236" class="muted type" style="animation-delay: 1.5s">stack  c++ / ts / py / godot</text>
+          <text x="648" y="220" class="muted type" style="animation-delay: 1.2s">focus  ai / web / games / ctf</text>
+          <text x="648" y="236" class="muted type" style="animation-delay: 1.5s">stack  c / c++ / go / java / py / bash</text>
           <text x="648" y="252" class="muted type" style="animation-delay: 1.8s">state  building / shipping</text>
 
           <text x="648" y="278" class="ink" opacity="0.55">$ tail -f journal.log</text>

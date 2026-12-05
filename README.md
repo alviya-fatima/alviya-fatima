@@ -17,7 +17,7 @@
   <img src="assets/section-01.svg" alt="01 — Identity" width="100%" />
 </p>
 
-Student developer building across **AI, web, and interactive experiences**. I care about restraint: interfaces that stay quiet until they matter, systems that hold up after the demo, and details nobody has to notice to feel. Currently deepening DSA in C++ while shipping in TypeScript and Godot 4.
+Student developer comfortable from **C and C++ up to Go, Java, Python, and Bash** — building AI tools, web apps, Godot games, and CTF utilities. I care about restraint: interfaces that stay quiet until they matter, systems that hold up after the demo, and details nobody has to notice to feel. Currently deepening DSA in C++ while shipping in TypeScript and Godot 4.
 
 > *Quiet systems. Deliberate craft.*
 
@@ -31,8 +31,10 @@ alviya-fatima
 
 $ cat /etc/profile.conf
 ROLE       student developer
-FOCUS      AI · web · games
-LEARNING   DSA in C++ · TypeScript · Godot 4
+FOCUS      AI · web · games · security
+STACK      C · C++ · Go · Java · Python · Bash
+SHIPPING   TypeScript · Godot 4
+LEARNING   DSA in C++ · system design
 SECURITY   CTF · audio forensics
 MEMBER     GitHub Developer Program
 PRINCIPLE  quiet systems, deliberate craft
@@ -86,7 +88,7 @@ STATUS     online
 
 <p align="center">
   <sub>LANGUAGES</sub><br />
-  <kbd>C</kbd> <kbd>C++</kbd> <kbd>TypeScript</kbd> <kbd>Python</kbd> <kbd>Java</kbd> <kbd>GDScript</kbd>
+  <kbd>C</kbd> <kbd>C++</kbd> <kbd>Go</kbd> <kbd>Java</kbd> <kbd>Python</kbd> <kbd>Bash</kbd> <kbd>TypeScript</kbd> <kbd>GDScript</kbd>
 </p>
 
 <p align="center">
@@ -106,11 +108,13 @@ STATUS     online
 <br />
 
 ```console
-drwxr-xr-x  languages    C · C++ · TypeScript · Python · Java · GDScript
-drwxr-xr-x  interfaces   HTML · CSS · JavaScript · Godot 4
+drwxr-xr-x  systems      C · C++ · Go · Java
+drwxr-xr-x  scripting    Python · Bash
+drwxr-xr-x  web          TypeScript · JavaScript · HTML · CSS
+drwxr-xr-x  games        Godot 4 · GDScript
 drwxr-xr-x  tooling      Git · GitHub Actions · n8n
 drwxr-xr-x  security     CTF · steganography · audio forensics
--rw-r--r--  currently    DSA in C++ · TypeScript · Godot 4
+-rw-r--r--  currently    DSA in C++ · shipping games
 ```
 
 </details>
