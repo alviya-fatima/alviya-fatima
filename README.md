@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#identity"><code>01</code>&nbsp;IDENTITY</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#archive"><code>02</code>&nbsp;ARCHIVE</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#arsenal"><code>03</code>&nbsp;ARSENAL</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#telemetry"><code>04</code>&nbsp;TELEMETRY</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#uplink"><code>05</code>&nbsp;UPLINK</a>
+  <a href="#identity"><code>[01]</code>&nbsp;IDENTITY</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#archive"><code>[02]</code>&nbsp;ARCHIVE</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#arsenal"><code>[03]</code>&nbsp;ARSENAL</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#telemetry"><code>[04]</code>&nbsp;TELEMETRY</a>&nbsp;&nbsp;&#183;&nbsp;&nbsp;<a href="#uplink"><code>[05]</code>&nbsp;UPLINK</a>
 </p>
 
 <br />
@@ -54,6 +54,12 @@ STATUS     online
 ```
 
 </details>
+
+<br />
+
+<p align="center">
+  <img src="assets/boot.svg" alt="Boot sequence terminal log" width="100%" />
+</p>
 
 <br />
 
