@@ -138,11 +138,13 @@ def sparkline(weekly, palette):
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
     area = f"M {x0} {baseline} " + " ".join(f"L {x:.1f} {y:.1f}" for x, y in points)
     area += f" L {x1} {baseline} Z"
+    last_x, last_y = points[-1]
     return (
         f'<path d="{area}" fill="{palette["spark_fill"]}" fill-opacity="{palette["spark_fill_op"]}"/>'
         f'<polyline points="{line}" fill="none" stroke="{palette["spark_line"]}" '
         f'stroke-opacity="{palette["spark_line_op"]}" stroke-width="1.2" '
         f'stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="2" fill="{palette["spark_line"]}" fill-opacity="0.85"/>'
     )
 
 
@@ -156,15 +158,17 @@ def value_size(value):
 
 def card(palette, data):
     columns = [
-        ("CONTRIBUTIONS", f"{data['contributions']:,}", "PAST 12 MONTHS"),
-        ("CURRENT STREAK", f"{data['current_streak']:,}", "DAYS"),
-        ("REPOSITORIES", f"{data['repositories']:,}", "PUBLIC"),
-        ("STARS RECEIVED", f"{data['stars']:,}", "ON PROJECTS"),
-        ("FOLLOWERS", f"{data['followers']:,}", "PROFILE"),
+        ("01 / CONTRIBUTIONS", f"{data['contributions']:,}", "PAST 12 MONTHS"),
+        ("02 / CURRENT STREAK", f"{data['current_streak']:,}", "DAYS"),
+        ("03 / REPOSITORIES", f"{data['repositories']:,}", "PUBLIC"),
+        ("04 / STARS RECEIVED", f"{data['stars']:,}", "ON PROJECTS"),
+        ("05 / FOLLOWERS", f"{data['followers']:,}", "PROFILE"),
     ]
     centers = [132, 316, 500, 684, 868]
     separators = [224, 408, 592, 776]
     languages = " / ".join(data["top_languages"]) if data["top_languages"] else "—"
+    clip_path = "M 14 0 H 986 L 1000 14 V 196 L 986 210 H 14 L 0 196 V 14 Z"
+    border_path = "M 14 0.75 H 986 L 999.25 14 V 196 L 986 209.25 H 14 L 0.75 196 V 14 Z"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" role="img" aria-label="GitHub activity metrics for Alviya Fatima">',
@@ -172,7 +176,7 @@ def card(palette, data):
         f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{palette["bg1"]}"/><stop offset="1" stop-color="{palette["bg2"]}"/></linearGradient>',
         f'<radialGradient id="halo" cx="50%" cy="12%" r="80%"><stop offset="0" stop-color="{palette["halo"]}" stop-opacity="{palette["halo_op"]}"/><stop offset="1" stop-color="{palette["halo"]}" stop-opacity="0"/></radialGradient>',
         f'<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 H 0 V 50" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["grid_op"]}"/></pattern>',
-        '<clipPath id="frame"><rect width="1000" height="210" rx="16"/></clipPath>',
+        f'<clipPath id="frame"><path d="{clip_path}"/></clipPath>',
         "</defs>",
         '<g clip-path="url(#frame)">',
         '<rect width="1000" height="210" fill="url(#bg)"/>',
@@ -180,20 +184,29 @@ def card(palette, data):
         '<rect width="1000" height="210" fill="url(#halo)"/>',
         sparkline(data["weekly"], palette),
         "</g>",
-        f'<rect x="0.75" y="0.75" width="998.5" height="208.5" rx="16" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
-        f'<text x="40" y="36" font-family="{MONO}" font-size="9" letter-spacing="3" fill="{palette["label"]}">GITHUB / ACTIVITY</text>',
-        f'<text x="960" y="36" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["muted"]}">UPDATED {data["updated"]}</text>',
-        f'<line x1="40" y1="52" x2="960" y2="52" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+        f'<path d="{border_path}" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
+        f'<g fill="none" stroke="{palette["stroke"]}" stroke-opacity="0.3">',
+        '<path d="M 24 38 V 24 H 38"/>',
+        '<path d="M 962 24 H 976 V 38"/>',
+        '<path d="M 24 172 V 186 H 38"/>',
+        '<path d="M 962 186 H 976 V 172"/>',
+        "</g>",
+        f'<text x="44" y="38" font-family="{MONO}" font-size="9" letter-spacing="3" fill="{palette["label"]}">TELEMETRY / ACTIVITY</text>',
+        f'<text x="956" y="38" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["muted"]}">AUTO-SYNC // {data["updated"]}</text>',
+        f'<line x1="40" y1="54" x2="960" y2="54" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
     ]
 
     for x in separators:
         parts.append(
-            f'<line x1="{x}" y1="66" x2="{x}" y2="160" stroke="{palette["stroke"]}" stroke-opacity="{palette["sep_op"]}"/>'
+            f'<line x1="{x}" y1="68" x2="{x}" y2="158" stroke="{palette["stroke"]}" stroke-opacity="{palette["sep_op"]}"/>'
+        )
+        parts.append(
+            f'<line x1="{x - 3}" y1="64" x2="{x + 3}" y2="64" stroke="{palette["stroke"]}" stroke-opacity="0.2"/>'
         )
 
     for center, (label, value, sub) in zip(centers, columns):
         parts.append(
-            f'<text x="{center}" y="82" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["label"]}">{label}</text>'
+            f'<text x="{center}" y="84" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{palette["label"]}">{label}</text>'
         )
         parts.append(
             f'<text x="{center}" y="132" text-anchor="middle" font-family="{SANS}" font-size="{value_size(value)}" font-weight="200" fill="{palette["primary"]}">{value}</text>'
@@ -205,8 +218,8 @@ def card(palette, data):
     parts.extend(
         [
             f'<line x1="40" y1="172" x2="960" y2="172" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
-            f'<text x="40" y="192" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">TOP LANGUAGES — {escape(languages.upper())}</text>',
-            f'<text x="960" y="192" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">LONGEST STREAK — {data["longest_streak"]} DAYS</text>',
+            f'<text x="44" y="193" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">TOP LANGUAGES — {escape(languages.upper())}</text>',
+            f'<text x="956" y="193" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.5" fill="{palette["muted"]}">LONGEST STREAK — {data["longest_streak"]} DAYS</text>',
             "</svg>",
         ]
     )

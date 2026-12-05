@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="56" viewBox="0 0 1000 56" role="img" aria-label="02 — ARCHIVE">
+  <rect width="1000" height="56" fill="#050505"/>
+  <line x1="0" y1="0.5" x2="1000" y2="0.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <line x1="0" y1="55.5" x2="1000" y2="55.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="0" y="18" width="3" height="20" fill="#FFFFFF" fill-opacity="0.55"/>
+  <text x="36" y="38" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="26" letter-spacing="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.42">02</text>
+  <line x1="84" y1="17" x2="84" y2="40" stroke="#FFFFFF" stroke-opacity="0.15"/>
+  <rect x="81.5" y="26.5" width="5" height="5" transform="rotate(45 84 29)" fill="#FFFFFF" fill-opacity="0.55"/>
+  <text x="102" y="36" font-family="'Helvetica Neue','Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="20" font-weight="200" letter-spacing="6" fill="#E8E8EA">ARCHIVE</text>
+  <text x="964" y="35" text-anchor="end" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="9" letter-spacing="2" fill="#6E6E73">MANIFEST // 06 ENTRIES</text>
+  <path d="M 980 16 H 986 V 22" fill="none" stroke="#FFFFFF" stroke-opacity="0.25"/>
+</svg>

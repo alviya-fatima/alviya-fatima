@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="96" viewBox="0 0 1000 96" role="img" aria-label="End of transmission">
+  <rect width="1000" height="96" fill="#050505"/>
+  <line x1="0" y1="0.5" x2="1000" y2="0.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <line x1="0" y1="95.5" x2="1000" y2="95.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
+
+  <g fill="#FFFFFF" fill-opacity="0.3">
+    <rect x="40" y="40" width="2" height="16"/>
+    <rect x="45" y="34" width="1" height="22"/>
+    <rect x="49" y="44" width="3" height="12"/>
+    <rect x="55" y="38" width="1" height="18"/>
+    <rect x="60" y="34" width="2" height="22"/>
+    <rect x="66" y="42" width="1" height="14"/>
+    <rect x="70" y="36" width="3" height="20"/>
+    <rect x="77" y="40" width="1" height="16"/>
+    <rect x="81" y="34" width="2" height="22"/>
+    <rect x="87" y="44" width="1" height="12"/>
+    <rect x="92" y="38" width="3" height="18"/>
+    <rect x="99" y="34" width="1" height="22"/>
+    <rect x="104" y="42" width="2" height="14"/>
+    <rect x="110" y="36" width="1" height="20"/>
+    <rect x="115" y="40" width="3" height="16"/>
+    <rect x="900" y="40" width="3" height="16"/>
+    <rect x="907" y="34" width="1" height="22"/>
+    <rect x="912" y="44" width="2" height="12"/>
+    <rect x="918" y="38" width="3" height="18"/>
+    <rect x="925" y="34" width="1" height="22"/>
+    <rect x="930" y="42" width="2" height="14"/>
+    <rect x="936" y="36" width="1" height="20"/>
+    <rect x="941" y="40" width="3" height="16"/>
+    <rect x="948" y="34" width="1" height="22"/>
+    <rect x="953" y="44" width="2" height="12"/>
+    <rect x="959" y="38" width="3" height="18"/>
+  </g>
+
+  <rect x="497" y="28" width="6" height="6" transform="rotate(45 500 31)" fill="#FFFFFF" fill-opacity="0.45"/>
+
+  <text x="500" y="58" text-anchor="middle" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="10" letter-spacing="6" fill="#A1A1AA">END OF TRANSMISSION</text>
+  <text x="500" y="78" text-anchor="middle" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="8" letter-spacing="2" fill="#5C5C60">© 2026 ALVIYA FATIMA — QUIET SYSTEMS, DELIBERATE CRAFT</text>
+</svg>
