@@ -1,17 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-label="End of transmission">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="140" viewBox="0 0 1000 140" role="img" aria-label="Session log — logout">
   <defs>
     <style>
-      :root { --ink: #F4F4F2; --bg: #050506; --muted: #8C8C92; }
-      @media (prefers-color-scheme: light) { :root { --ink: #0B0B0C; --bg: #FBFBF8; --muted: #6C6C70; } }
+      :root { --ink: #F4F4F2; --bg: #050506; --bg2: #0B0B0C; --card: #080809; --muted: #8C8C92; }
+      @media (prefers-color-scheme: light) { :root { --ink: #0B0B0C; --bg: #FBFBF8; --bg2: #F4F4EF; --card: #FFFFFF; --muted: #6C6C70; } }
       .bg { fill: var(--bg); }
+      .bg2 { fill: var(--bg2); }
+      .card { fill: var(--card); }
       .ink { fill: var(--ink); }
-      .inkStop { stop-color: var(--ink); }
       .muted { fill: var(--muted); }
+      .inkStop { stop-color: var(--ink); }
+      .inkStroke { stroke: var(--ink); }
       .hair { stroke: var(--ink); stroke-opacity: 0.13; fill: none; }
+      .grid { stroke: var(--ink); stroke-opacity: 0.03; fill: none; }
       .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; }
-      .sans { font-family: "Helvetica Neue", "Segoe UI Light", "Segoe UI", Arial, sans-serif; }
-      .sweep { animation: sweep 9s linear infinite; }
-      @keyframes sweep { 0% { transform: translateX(-260px); } 100% { transform: translateX(1040px); } }
+      .scan { opacity: 0.55; }
+      .sweep { animation: sweep 11s linear infinite; }
+      @keyframes sweep { 0% { transform: translateX(-300px); } 100% { transform: translateX(1040px); } }
       @media (prefers-reduced-motion: reduce) { .sweep { animation: none; } }
     </style>
     <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
@@ -19,104 +23,45 @@
       <stop offset="0.5" class="inkStop" stop-opacity="0.05"/>
       <stop offset="1" class="inkStop" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="frame"><rect width="1000" height="116"/></clipPath>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" class="grid"/>
+    </pattern>
+    <pattern id="scanlines" width="4" height="3" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="4" y2="1" class="inkStroke" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1000" height="140" rx="2"/></clipPath>
+    <clipPath id="winClip"><rect x="16" y="16" width="968" height="100" rx="6"/></clipPath>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1000" height="116" class="bg"/>
-    <rect width="1000" height="116" fill="url(#sweepGrad)" class="sweep"/>
-    <line x1="0" y1="0.5" x2="1000" y2="0.5" class="hair"/>
-    <line x1="0" y1="115.5" x2="1000" y2="115.5" class="hair"/>
+    <rect width="1000" height="140" class="bg"/>
+    <rect width="1000" height="140" fill="url(#gridPattern)"/>
+    <rect width="1000" height="140" fill="url(#sweepGrad)" class="sweep"/>
 
-    <g class="ink" fill-opacity="0.28">
-    <rect x="34.0" y="35.0" width="2.4" height="10.0"/>
-    <rect x="38.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="41.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="44.2" y="31.5" width="2.4" height="17.0"/>
-    <rect x="48.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="51.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="54.4" y="35.0" width="2.4" height="10.0"/>
-    <rect x="58.6" y="31.5" width="1.2" height="17.0"/>
-    <rect x="61.6" y="35.0" width="1.2" height="10.0"/>
-    <rect x="64.6" y="31.5" width="2.4" height="17.0"/>
-    <rect x="68.8" y="35.0" width="1.2" height="10.0"/>
-    <rect x="71.8" y="31.5" width="1.2" height="17.0"/>
-    <rect x="74.8" y="35.0" width="2.4" height="10.0"/>
-    <rect x="79.0" y="31.5" width="1.2" height="17.0"/>
-    <rect x="82.0" y="35.0" width="1.2" height="10.0"/>
-    <rect x="85.0" y="31.5" width="2.4" height="17.0"/>
-    <rect x="89.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="92.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="95.2" y="35.0" width="2.4" height="10.0"/>
-    <rect x="99.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="102.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="105.4" y="31.5" width="2.4" height="17.0"/>
-    <rect x="109.6" y="35.0" width="1.2" height="10.0"/>
-    <rect x="112.6" y="31.5" width="1.2" height="17.0"/>
-    <rect x="115.6" y="35.0" width="2.4" height="10.0"/>
-    <rect x="119.8" y="31.5" width="1.2" height="17.0"/>
-    <rect x="122.8" y="35.0" width="1.2" height="10.0"/>
-    <rect x="125.8" y="31.5" width="2.4" height="17.0"/>
-    <rect x="130.0" y="35.0" width="1.2" height="10.0"/>
-    <rect x="133.0" y="31.5" width="1.2" height="17.0"/>
-    <rect x="136.0" y="35.0" width="2.4" height="10.0"/>
-    <rect x="140.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="143.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="146.2" y="31.5" width="2.4" height="17.0"/>
-    <rect x="150.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="153.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="156.4" y="35.0" width="2.4" height="10.0"/>
-    <rect x="160.6" y="31.5" width="1.2" height="17.0"/>
-    </g>
-    <g class="ink" fill-opacity="0.28">
-    <rect x="963.6" y="35.0" width="2.4" height="10.0"/>
-    <rect x="959.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="956.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="953.4" y="31.5" width="2.4" height="17.0"/>
-    <rect x="949.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="946.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="943.2" y="35.0" width="2.4" height="10.0"/>
-    <rect x="939.0" y="31.5" width="1.2" height="17.0"/>
-    <rect x="936.0" y="35.0" width="1.2" height="10.0"/>
-    <rect x="933.0" y="31.5" width="2.4" height="17.0"/>
-    <rect x="928.8" y="35.0" width="1.2" height="10.0"/>
-    <rect x="925.8" y="31.5" width="1.2" height="17.0"/>
-    <rect x="922.8" y="35.0" width="2.4" height="10.0"/>
-    <rect x="918.6" y="31.5" width="1.2" height="17.0"/>
-    <rect x="915.6" y="35.0" width="1.2" height="10.0"/>
-    <rect x="912.6" y="31.5" width="2.4" height="17.0"/>
-    <rect x="908.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="905.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="902.4" y="35.0" width="2.4" height="10.0"/>
-    <rect x="898.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="895.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="892.2" y="31.5" width="2.4" height="17.0"/>
-    <rect x="888.0" y="35.0" width="1.2" height="10.0"/>
-    <rect x="885.0" y="31.5" width="1.2" height="17.0"/>
-    <rect x="882.0" y="35.0" width="2.4" height="10.0"/>
-    <rect x="877.8" y="31.5" width="1.2" height="17.0"/>
-    <rect x="874.8" y="35.0" width="1.2" height="10.0"/>
-    <rect x="871.8" y="31.5" width="2.4" height="17.0"/>
-    <rect x="867.6" y="35.0" width="1.2" height="10.0"/>
-    <rect x="864.6" y="31.5" width="1.2" height="17.0"/>
-    <rect x="861.6" y="35.0" width="2.4" height="10.0"/>
-    <rect x="857.4" y="31.5" width="1.2" height="17.0"/>
-    <rect x="854.4" y="35.0" width="1.2" height="10.0"/>
-    <rect x="851.4" y="31.5" width="2.4" height="17.0"/>
-    <rect x="847.2" y="35.0" width="1.2" height="10.0"/>
-    <rect x="844.2" y="31.5" width="1.2" height="17.0"/>
-    <rect x="841.2" y="35.0" width="2.4" height="10.0"/>
-    <rect x="837.0" y="31.5" width="1.2" height="17.0"/>
+    <g clip-path="url(#winClip)">
+      <rect x="16" y="16" width="968" height="100" rx="6" class="card"/>
+      <rect x="16" y="16" width="968" height="28" class="bg2"/>
+      <line x1="16" y1="44" x2="984" y2="44" class="hair"/>
+
+      <g fill="none" class="inkStroke" stroke-opacity="0.35">
+        <circle cx="34" cy="30" r="2.8"/>
+        <circle cx="44" cy="30" r="2.8"/>
+      </g>
+      <circle cx="54" cy="30" r="2.8" class="ink" opacity="0.75"/>
+
+      <text x="500" y="34" text-anchor="middle" class="mono muted" font-size="7.2" letter-spacing="1.6">logout &#8212; alviya@obsidian &#8212; zsh</text>
+      <text x="966" y="34" text-anchor="end" class="mono muted" font-size="6.6" letter-spacing="2">TTY 001</text>
+
+      <text x="44" y="70" class="mono ink" font-size="9.4" letter-spacing="0.4"><tspan class="muted">root@obsidian</tspan><tspan class="muted">:~$</tspan> logout</text>
+      <text x="44" y="90" class="mono muted" font-size="8.4" letter-spacing="0.4">Connection to obsidian closed.</text>
+      <text x="966" y="90" text-anchor="end" class="mono ink" font-size="8.4" letter-spacing="0.4" opacity="0.85">[ ok ] exit 0</text>
+
+      <rect x="16" y="16" width="968" height="100" fill="url(#scanlines)" class="scan"/>
     </g>
 
-    <text x="500" y="42" text-anchor="middle" class="mono muted" font-size="7.4" letter-spacing="3.4">SIGNAL TERMINATED &#8212; DOSSIER 001</text>
-    <rect x="463" y="52" width="5" height="5" transform="rotate(45 465.5 54.5)" class="ink" opacity="0.6"/>
-    <rect x="532" y="52" width="5" height="5" transform="rotate(45 534.5 54.5)" class="ink" opacity="0.6"/>
-    <text x="500" y="80" text-anchor="middle" class="sans ink" font-size="21" font-weight="200" letter-spacing="9">END OF TRANSMISSION</text>
+    <rect x="16.5" y="16.5" width="967" height="99" rx="6" class="hair"/>
 
-    <line x1="40" y1="92" x2="960" y2="92" opacity="0.09" stroke="var(--ink)"/>
-    <text x="40" y="108" class="mono muted" font-size="6.8" letter-spacing="2">DESIGNED IN MONOCHROME</text>
-    <text x="500" y="108" text-anchor="middle" class="mono muted" font-size="6.8" letter-spacing="2">&#169; 2026 ALVIYA FATIMA</text>
-    <text x="960" y="108" text-anchor="end" class="mono muted" font-size="6.8" letter-spacing="2">ALL SIGNALS RESERVED</text>
+    <text x="16" y="132" class="mono muted" font-size="6.6" letter-spacing="2">&#169; 2026 ALVIYA FATIMA</text>
+    <text x="984" y="132" text-anchor="end" class="mono muted" font-size="6.6" letter-spacing="2">GITHUB.COM/ALVIYA-FATIMA</text>
   </g>
 </svg>

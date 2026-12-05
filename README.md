@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Alviya Fatima — obsidian dossier interface" width="100%" />
+  <img src="assets/hero.svg" alt="Alviya Fatima — terminal session" width="100%" />
 </p>
 
 <p align="center">
@@ -164,7 +164,7 @@ drwxr-xr-x  security     CTF · steganography · audio forensics
 
 <a name="end"></a>
 <p align="center">
-  <img src="assets/footer.svg" alt="End of transmission" width="100%" />
+  <img src="assets/footer.svg" alt="Session log — logout" width="100%" />
 </p>
 
 <p align="center">
