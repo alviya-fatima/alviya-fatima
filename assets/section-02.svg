@@ -1,12 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="56" viewBox="0 0 1000 56" role="img" aria-label="02 — ARCHIVE">
-  <rect width="1000" height="56" fill="#050505"/>
-  <line x1="0" y1="0.5" x2="1000" y2="0.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
-  <line x1="0" y1="55.5" x2="1000" y2="55.5" stroke="#FFFFFF" stroke-opacity="0.12"/>
-  <rect x="0" y="18" width="3" height="20" fill="#FFFFFF" fill-opacity="0.55"/>
-  <text x="36" y="38" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="26" letter-spacing="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.42">02</text>
-  <line x1="84" y1="17" x2="84" y2="40" stroke="#FFFFFF" stroke-opacity="0.15"/>
-  <rect x="81.5" y="26.5" width="5" height="5" transform="rotate(45 84 29)" fill="#FFFFFF" fill-opacity="0.55"/>
-  <text x="102" y="36" font-family="'Helvetica Neue','Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="20" font-weight="200" letter-spacing="6" fill="#E8E8EA">ARCHIVE</text>
-  <text x="964" y="35" text-anchor="end" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="9" letter-spacing="2" fill="#6E6E73">MANIFEST // 06 ENTRIES</text>
-  <path d="M 980 16 H 986 V 22" fill="none" stroke="#FFFFFF" stroke-opacity="0.25"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="64" viewBox="0 0 1000 64" role="img" aria-label="02 — ARCHIVE">
+  <defs>
+    <style>
+      :root { --ink: #F4F4F2; --bg: #050506; --muted: #8C8C92; }
+      @media (prefers-color-scheme: light) { :root { --ink: #0B0B0C; --bg: #FBFBF8; --muted: #6C6C70; } }
+      .bg { fill: var(--bg); }
+      .ink { fill: var(--ink); }
+      .muted { fill: var(--muted); }
+      .hair { stroke: var(--ink); stroke-opacity: 0.13; fill: none; }
+      .outline { fill: none; stroke: var(--ink); stroke-opacity: 0.32; }
+      .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; }
+      .sans { font-family: "Helvetica Neue", "Segoe UI Light", "Segoe UI", Arial, sans-serif; }
+      .tick { animation: tick 3.4s ease-in-out infinite; }
+      @keyframes tick { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+      @media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
+    </style>
+    <pattern id="edgeHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-opacity="0.08" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="64" class="bg"/>
+  <rect x="904" y="0" width="96" height="64" fill="url(#edgeHatch)"/>
+  <line x1="0" y1="0.5" x2="1000" y2="0.5" class="hair"/>
+  <line x1="0" y1="63.5" x2="1000" y2="63.5" class="hair"/>
+  <rect x="0" y="20" width="3" height="24" class="ink" opacity="0.6"/>
+
+  <text x="34" y="42" class="mono outline" font-size="21" letter-spacing="2" stroke-width="0.7">02</text>
+  <line x1="82" y1="18" x2="82" y2="46" class="hair"/>
+  <rect x="95" y="29" width="5" height="5" transform="rotate(45 97.5 31.5)" class="ink tick"/>
+  <text x="116" y="39" class="sans ink" font-size="19" font-weight="200" letter-spacing="7">ARCHIVE</text>
+
+  <line x1="828" y1="31.5" x2="884" y2="31.5" class="hair"/>
+  <text x="968" y="35" text-anchor="end" class="mono muted" font-size="8" letter-spacing="2.2">SELECTED WORK / 006</text>
 </svg>
