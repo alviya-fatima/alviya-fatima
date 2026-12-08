@@ -79,37 +79,8 @@ STATUS     online
 </p>
 
 <p align="center">
-  <sub>LANGUAGES</sub><br />
-  <kbd>C</kbd> <kbd>C++</kbd> <kbd>Go</kbd> <kbd>Java</kbd> <kbd>Python</kbd> <kbd>Bash</kbd> <kbd>TypeScript</kbd> <kbd>GDScript</kbd>
+  <img src="assets/arsenal.svg" alt="Arsenal — terminal directory listing" width="100%" />
 </p>
-
-<p align="center">
-  <sub>SYSTEMS &amp; WEB</sub><br />
-  <kbd>HTML</kbd> <kbd>CSS</kbd> <kbd>JavaScript</kbd> <kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>Godot 4</kbd> <kbd>n8n</kbd>
-</p>
-
-<p align="center">
-  <sub>SECURITY &amp; CRAFT</sub><br />
-  <kbd>CTF</kbd> <kbd>Steganography</kbd> <kbd>Audio Forensics</kbd> <kbd>Automation</kbd>
-</p>
-
-<br />
-
-<details>
-<summary><code>$&nbsp;ls&nbsp;-la&nbsp;~/arsenal</code></summary>
-<br />
-
-```console
-drwxr-xr-x  systems      C · C++ · Go · Java
-drwxr-xr-x  scripting    Python · Bash
-drwxr-xr-x  web          TypeScript · JavaScript · HTML · CSS
-drwxr-xr-x  games        Godot 4 · GDScript
-drwxr-xr-x  tooling      Git · GitHub Actions · n8n
-drwxr-xr-x  security     CTF · steganography · audio forensics
--rw-r--r--  currently    DSA in C++ · shipping games
-```
-
-</details>
 
 <br />
 
