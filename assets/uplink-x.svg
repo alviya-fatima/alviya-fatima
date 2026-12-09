@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="86" viewBox="0 0 240 86" role="img" aria-label="X — x.com/AlviyaF16749">
+  <defs>
+    <style>
+      :root { --ink: #F4F4F2; --bg: #080809; --bg2: #0B0B0C; --muted: #8C8C92; --edge: #FFFFFF; }
+      @media (prefers-color-scheme: light) { :root { --ink: #0B0B0C; --bg: #FFFFFF; --bg2: #F4F4EF; --muted: #6C6C70; --edge: #000000; } }
+      .bg { fill: var(--bg); }
+      .bg2 { fill: var(--bg2); }
+      .ink { fill: var(--ink); }
+      .muted { fill: var(--muted); }
+      .hair { stroke: var(--edge); stroke-opacity: 0.12; fill: none; }
+      .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; }
+      .ping { animation: ping 3.4s ease-in-out infinite; }
+      @keyframes ping { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+      @media (prefers-reduced-motion: reduce) { .ping { animation: none; } }
+    </style>
+  </defs>
+
+  <rect width="240" height="86" class="bg"/>
+  <rect x="0" y="0" width="240" height="28" class="bg2"/>
+  <line x1="0" y1="28.5" x2="240" y2="28.5" class="hair"/>
+  <rect x="0" y="0" width="240" height="86" fill="none" stroke="var(--edge)" stroke-opacity="0.14"/>
+
+  <text x="12" y="18" class="mono muted" font-size="6.4" letter-spacing="1.8">[03]</text>
+  <circle cx="188" cy="15" r="2" class="ink ping"/>
+  <text x="228" y="18" text-anchor="end" class="mono muted" font-size="6.4" letter-spacing="1.8">HTTPS</text>
+
+  <text x="12" y="51" class="mono ink" font-size="13" letter-spacing="2.4">X</text>
+  <text x="12" y="69" class="mono muted" font-size="7.2" letter-spacing="0.3">x.com/AlviyaF16749</text>
+
+  <path d="M12 78H28" stroke="var(--edge)" stroke-opacity="0.3"/>
+  <text x="33" y="80" class="mono muted" font-size="5.6" letter-spacing="1.6">&gt; FOLLOW</text>
+  <text x="228" y="80" text-anchor="end" class="mono ink" font-size="5.6" letter-spacing="1.6" opacity="0.45">CONNECT</text>
+</svg>

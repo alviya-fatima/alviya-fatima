@@ -109,18 +109,23 @@ STATUS     online
 </p>
 
 <p align="center">
-  <sub>OPEN TO COLLABORATION, RESEARCH, AND INTERESTING PROBLEMS</sub>
+  <code>$&nbsp;./uplink&nbsp;--list&nbsp;--channels=004</code>
 </p>
 
 <p align="center">
-  <a href="mailto:alviyafatima85@gmail.com"><img src="https://img.shields.io/badge/EMAIL-alviyafatima85%40gmail.com-000000?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://github.com/alviya-fatima"><img src="https://img.shields.io/badge/GITHUB-alviya--fatima-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://x.com/AlviyaF16749"><img src="https://img.shields.io/badge/X-@AlviyaF16749-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-  <a href="https://www.instagram.com/alvi.dev/"><img src="https://img.shields.io/badge/INSTAGRAM-alvi.dev-000000?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="mailto:alviyafatima85@gmail.com"><img src="assets/uplink-email.svg" alt="Email — alviyafatima85@gmail.com" width="240" /></a>&nbsp;
+  <a href="https://github.com/alviya-fatima"><img src="assets/uplink-github.svg" alt="GitHub — alviya-fatima" width="240" /></a>
+  <br />
+  <a href="https://x.com/AlviyaF16749"><img src="assets/uplink-x.svg" alt="X — @AlviyaF16749" width="240" /></a>&nbsp;
+  <a href="https://www.instagram.com/alvi.dev/"><img src="assets/uplink-instagram.svg" alt="Instagram — alvi.dev" width="240" /></a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=alviya-fatima&label=TRANSMISSIONS&color=000000&style=for-the-badge" alt="Profile views" />
+  <sub><code>&#47;&#47;&nbsp;ACCEPTING&nbsp;CONNECTIONS&nbsp;&#183;&nbsp;COLLABORATION&nbsp;/&nbsp;RESEARCH&nbsp;/&nbsp;HARD&nbsp;PROBLEMS</code></sub>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=alviya-fatima&label=TRANSMISSIONS&color=000000&style=flat-square" alt="Profile views" />
 </p>
 
 <br />

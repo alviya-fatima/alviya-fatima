@@ -128,7 +128,7 @@ def value_size(value):
 
 
 def heatmap(days, palette):
-    x0, y0, step, cell = 30, 212, 14, 11
+    x0, y0, step, cell = 24, 296, 13, 10
     levels = (0.06, 0.22, 0.42, 0.68, 1.0)
 
     if not days:
@@ -169,8 +169,51 @@ def heatmap(days, palette):
     return "".join(parts)
 
 
+def waveform(days, palette):
+    counts = [count for _, count in days]
+    if len(counts) < 2:
+        return []
+
+    peak = max(max(counts), 1)
+    x0, x1, top, base = 24.0, 976.0, 208.0, 250.0
+    step = (x1 - x0) / (len(counts) - 1)
+    points = [
+        (x0 + index * step, base - (count / peak) ** 0.5 * (base - top))
+        for index, count in enumerate(counts)
+    ]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    area = (
+        f"M{x0:.1f},{base:.1f} L"
+        + " L".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        + f" L{x1:.1f},{base:.1f} Z"
+    )
+    peak_x, peak_y = points[counts.index(max(counts))]
+
+    parts = [
+        f'<path d="{area}" fill="{palette["stroke"]}" fill-opacity="0.07"/>',
+        f'<polyline points="{line}" fill="none" stroke="{palette["stroke"]}" stroke-opacity="0.7" stroke-width="1"/>',
+        f'<line x1="{peak_x:.1f}" y1="{peak_y - 11:.1f}" x2="{peak_x:.1f}" y2="{peak_y - 4:.1f}" stroke="{palette["stroke"]}" stroke-opacity="0.35"/>',
+        f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="1.8" fill="{palette["primary"]}"/>',
+    ]
+    return parts
+
+
+def meter(x, y, width, ratio, palette, cells=24):
+    gap = 2.0
+    cell = (width - gap * (cells - 1)) / cells
+    filled = round(cells * max(0.0, min(1.0, ratio)))
+    parts = []
+    for index in range(cells):
+        opacity = 0.85 if index < filled else 0.1
+        parts.append(
+            f'<rect x="{x + index * (cell + gap):.1f}" y="{y}" width="{cell:.1f}" height="3" '
+            f'fill="{palette["primary"]}" fill-opacity="{opacity}"/>'
+        )
+    return parts
+
+
 def card(palette, data):
-    width, height = 1000, 380
+    width, height = 1000, 446
     columns = [
         ("[01] CONTRIBUTIONS", f"{data['contributions']:,}", "PAST 12 MONTHS"),
         ("[02] CURRENT STREAK", f"{data['current_streak']:,}", "DAYS"),
@@ -181,6 +224,8 @@ def card(palette, data):
     centers = [132, 316, 500, 684, 868]
     separators = [224, 408, 592, 776]
     languages = " / ".join(data["top_languages"]) if data["top_languages"] else "—"
+    days_total = len(data["daily"])
+    duty = (data["active_days"] / days_total) if days_total else 0.0
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="GitHub activity metrics for Alviya Fatima">',
@@ -199,10 +244,10 @@ def card(palette, data):
         f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="6"/></clipPath>',
         "</defs>",
         '<g clip-path="url(#frame)">',
-        '<rect width="1000" height="380" fill="url(#bg)"/>',
-        '<rect width="1000" height="380" fill="url(#grid)"/>',
-        '<rect width="1000" height="380" fill="url(#halo)"/>',
-        '<rect x="-240" y="30" width="240" height="350" fill="url(#sweepGrad)" class="sweep"/>',
+        f'<rect width="{width}" height="{height}" fill="url(#bg)"/>',
+        f'<rect width="{width}" height="{height}" fill="url(#grid)"/>',
+        f'<rect width="{width}" height="{height}" fill="url(#halo)"/>',
+        f'<rect x="-240" y="30" width="240" height="{height - 30}" fill="url(#sweepGrad)" class="sweep"/>',
         f'<rect width="1000" height="30" fill="{palette["bg2"]}"/>',
         f'<line x1="0" y1="30" x2="1000" y2="30" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
         f'<g fill="none" stroke="{palette["stroke"]}" stroke-opacity="0.35">',
@@ -211,7 +256,7 @@ def card(palette, data):
         f'<circle cx="40" cy="15" r="2.8" fill="{palette["stroke"]}" fill-opacity="0.75"/>',
         f'<text x="500" y="19" text-anchor="middle" font-family="{MONO}" font-size="8" letter-spacing="1.6" fill="{palette["label"]}">alviya@obsidian: ~/telemetry.log &#8212; tail -f</text>',
         f'<text x="978" y="19" text-anchor="end" font-family="{MONO}" font-size="7" letter-spacing="1.8" fill="{palette["muted"]}">AUTO-SYNC // {data["updated"]}</text>',
-        f'<text x="22" y="56" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./metrics --window 12mo</text>',
+        f'<text x="22" y="52" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> tail -f ~/telemetry.log --window 12mo</text>',
         f'<text x="978" y="56" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">[ ok ] live</text>',
         f'<circle cx="900" cy="53" r="2.4" fill="{palette["primary"]}"/>',
         f'<line x1="20" y1="68" x2="980" y2="68" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
@@ -238,35 +283,74 @@ def card(palette, data):
 
     parts.extend(
         [
-            f'<line x1="20" y1="176" x2="980" y2="176" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
-            f'<text x="22" y="198" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./contributions --heatmap</text>',
-            f'<text x="978" y="198" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">{len(data["daily"])} DAYS</text>',
-            heatmap(data["daily"], palette),
-            f'<text x="800" y="232" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">ACTIVE DAYS</text>',
-            f'<text x="974" y="232" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["active_days"]}</text>',
-            f'<text x="800" y="260" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">BUSIEST DAY</text>',
-            f'<text x="974" y="260" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["busiest_day"]}</text>',
-            f'<text x="800" y="288" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">TOTAL</text>',
-            f'<text x="974" y="288" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="0.5" fill="{palette["primary"]}">{data["contributions"]:,}</text>',
+            f'<line x1="20" y1="174" x2="980" y2="174" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+            f'<text x="22" y="196" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./activity --plot --resolution=day</text>',
+            f'<text x="978" y="196" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">SIGNAL // {days_total} D</text>',
         ]
     )
 
-    legend_opacities = (0.06, 0.22, 0.42, 0.68, 1.0)
-    parts.append(f'<text x="30" y="330" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">LESS</text>')
-    for index, opacity in enumerate(legend_opacities):
+    for level in (0.25, 0.5, 0.75):
+        y = 250 - (250 - 208) * level
         parts.append(
-            f'<rect x="{64 + index * 16}" y="321" width="10" height="10" rx="1.5" fill="{palette["primary"]}" fill-opacity="{opacity}"/>'
+            f'<line x1="24" y1="{y:.1f}" x2="976" y2="{y:.1f}" stroke="{palette["stroke"]}" '
+            f'stroke-opacity="0.05" stroke-dasharray="2 4"/>'
         )
-    parts.append(f'<text x="{64 + len(legend_opacities) * 16 + 6}" y="330" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">MORE</text>')
+    parts.append(
+        f'<line x1="24" y1="250.5" x2="976" y2="250.5" stroke="{palette["stroke"]}" stroke-opacity="0.16"/>'
+    )
+    parts.extend(waveform(data["daily"], palette))
 
     parts.extend(
         [
-            f'<line x1="20" y1="344" x2="980" y2="344" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
-            f'<text x="22" y="364" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># top languages &#8212; {escape(languages.upper())}</text>',
-            f'<text x="978" y="364" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># longest streak &#8212; {data["longest_streak"]} days</text>',
-            '<rect width="1000" height="380" fill="url(#scan)"/>',
+            f'<line x1="20" y1="262" x2="980" y2="262" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+            f'<text x="22" y="284" font-family="{MONO}" font-size="9" letter-spacing="0.4" fill="{palette["label"]}"><tspan fill="{palette["muted"]}">$</tspan> ./contributions --heatmap</text>',
+            f'<text x="978" y="284" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{palette["muted"]}">{days_total} DAYS</text>',
+            heatmap(data["daily"], palette),
+        ]
+    )
+
+    readouts = [
+        ("ACTIVE DAYS", f"{data['active_days']}"),
+        ("BUSIEST DAY", f"{data['busiest_day']}"),
+        ("TOTAL", f"{data['contributions']:,}"),
+    ]
+    for index, (label, value) in enumerate(readouts):
+        y = 306 + index * 26
+        parts.append(
+            f'<text x="756" y="{y}" font-family="{MONO}" font-size="7.4" letter-spacing="1.8" fill="{palette["sub"]}">{label}</text>'
+        )
+        parts.append(
+            f'<text x="976" y="{y}" text-anchor="end" font-family="{MONO}" font-size="13" letter-spacing="0.5" fill="{palette["primary"]}">{value}</text>'
+        )
+        if index < len(readouts) - 1:
+            parts.append(
+                f'<line x1="756" y1="{y + 9}" x2="976" y2="{y + 9}" stroke="{palette["stroke"]}" stroke-opacity="0.06"/>'
+            )
+
+    parts.append(
+        f'<text x="756" y="392" font-family="{MONO}" font-size="7.4" letter-spacing="1.8" fill="{palette["sub"]}">DUTY CYCLE</text>'
+    )
+    parts.append(
+        f'<text x="976" y="392" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="0.6" fill="{palette["label"]}">{duty * 100:.1f}%</text>'
+    )
+    parts.extend(meter(756, 398, 220, duty, palette))
+
+    legend_opacities = (0.06, 0.22, 0.42, 0.68, 1.0)
+    parts.append(f'<text x="24" y="404" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">LESS</text>')
+    for index, opacity in enumerate(legend_opacities):
+        parts.append(
+            f'<rect x="{58 + index * 16}" y="395" width="10" height="10" rx="1.5" fill="{palette["primary"]}" fill-opacity="{opacity}"/>'
+        )
+    parts.append(f'<text x="{58 + len(legend_opacities) * 16 + 6}" y="404" font-family="{MONO}" font-size="7" letter-spacing="1.6" fill="{palette["sub"]}">MORE</text>')
+
+    parts.extend(
+        [
+            f'<line x1="20" y1="416" x2="980" y2="416" stroke="{palette["stroke"]}" stroke-opacity="{palette["rule_op"]}"/>',
+            f'<text x="22" y="434" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># top languages &#8212; {escape(languages.upper())}</text>',
+            f'<text x="978" y="434" text-anchor="end" font-family="{MONO}" font-size="8.5" letter-spacing="1.2" fill="{palette["muted"]}"># longest streak &#8212; {data["longest_streak"]} days</text>',
+            f'<rect width="1000" height="446" fill="url(#scan)"/>',
             "</g>",
-            f'<rect x="0.5" y="0.5" width="999" height="379" rx="6" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
+            f'<rect x="0.5" y="0.5" width="999" height="445" rx="6" fill="none" stroke="{palette["stroke"]}" stroke-opacity="{palette["border_op"]}"/>',
             "</svg>",
         ]
     )
